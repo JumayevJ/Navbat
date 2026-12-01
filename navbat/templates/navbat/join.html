@@ -1,0 +1,15 @@
+{% extends 'navbat/base.html' %}
+{% block title %}{{ queue.name }} · NAVBAT{% endblock %}
+{% block navigation %}{% include 'navbat/languages.html' %}{% endblock %}
+{% block content %}
+<section class="narrow panel guest stack">
+  <p class="eyebrow">{{ queue.service.organization.name }} / {{ queue.service.name }}</p>
+  <h1>{{ queue.name }}</h1>
+  {% if queue.details %}<p>{{ queue.details }}</p>{% endif %}
+  {% if cookies %}<p class="notice">{{ t.cookies }}</p>{% endif %}
+  {% if queue.paused %}<p class="notice">{{ t.paused }}</p>{% else %}
+  <form method="post">{% csrf_token %}<button type="submit">{{ t.join }} <span aria-hidden="true">→</span></button></form>
+  {% endif %}
+  <a href="{% url 'display' queue.public_id %}?lang={{ lang }}">{{ t.status }}</a>
+</section>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'navbat/base.html' %}
+{% block title %}Analytics · NAVBAT{% endblock %}
+{% block content %}
+<section class="page-header"><div><a href="{% url 'dashboard' %}">← All queues</a><h1>Analytics</h1><p>Based on completed tickets in Samarkand local time.</p></div></section>
+<div class="queue-grid">
+  {% for period in periods %}<section class="panel stack"><h2>{{ period.label }}</h2><dl class="analytics">
+    <div><dt>Completed tickets</dt><dd>{{ period.count }}</dd></div>
+    <div><dt>Average wait (min)</dt><dd>{{ period.wait|default_if_none:"—" }}</dd></div>
+    <div><dt>Average service (min)</dt><dd>{{ period.service|default_if_none:"—" }}</dd></div>
+  </dl></section>{% endfor %}
+</div>
+{% endblock %}

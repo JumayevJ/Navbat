@@ -1,0 +1,13 @@
+{% extends 'navbat/base.html' %}
+{% block title %}{{ t.status }} · {{ queue.name }}{% endblock %}
+{% block navigation %}{% include 'navbat/languages.html' %}{% endblock %}
+{% block content %}
+<section class="display panel stack" data-display="{% url 'queue_api' queue.public_id %}">
+  <p class="eyebrow">{{ queue.service.organization.name }}</p><h1>{{ queue.name }}</h1><p class="display-label">{{ t.serving }}</p>
+  <strong id="serving" class="ticket-number" aria-live="polite">{% if serving %}#{{ serving|stringformat:"03d" }}{% else %}—{% endif %}</strong>
+  <p><span id="waiting-count">{{ count }}</span> · {{ t.waiting }}</p>
+  <p id="paused" class="notice" {% if not queue.paused %}hidden{% endif %}>{{ t.paused }}</p>
+  <p class="notice" data-connection hidden>{{ t.reconnect }}</p>
+  <a href="{% url 'join' queue.public_id %}?lang={{ lang }}">{{ t.join }}</a>
+</section>
+{% endblock %}

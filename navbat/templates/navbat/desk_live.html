@@ -1,0 +1,28 @@
+<div class="desk-grid" data-version="{{ version }}">
+  <section class="panel stack">
+    <div class="bar"><h2>Now serving</h2><span class="pill">{% if queue.paused %}Paused{% else %}Open{% endif %}</span></div>
+    <strong class="ticket-number">{% if current %}#{{ current.number|stringformat:"03d" }}{% else %}—{% endif %}</strong>
+    <form class="actions" method="post" action="{% url 'queue_action' queue.public_id %}">{% csrf_token %}
+      {% if current %}
+      <input type="hidden" name="number" value="{{ current.number }}">
+      <button type="submit" name="action" value="complete">Complete</button><button class="secondary" type="submit" name="action" value="skip">Skip</button><button class="secondary" type="submit" name="action" value="recall">Recall</button>
+      {% elif not queue.paused and waiting %}
+      <button type="submit" name="action" value="next">Call next <span aria-hidden="true">→</span></button>
+      {% endif %}
+    </form>
+    <form method="post" action="{% url 'queue_action' queue.public_id %}">{% csrf_token %}
+      {% if queue.paused %}<button class="secondary" type="submit" name="action" value="resume">Resume queue</button>{% else %}<button class="secondary" type="submit" name="action" value="pause">Pause queue</button>{% endif %}
+    </form>
+  </section>
+  <section class="panel stack">
+    <h2>Waiting <span class="pill">{{ waiting|length }}</span></h2>
+    <ul class="ticket-list">{% for item in waiting %}<li>#{{ item.number|stringformat:"03d" }}</li>{% empty %}<li>The queue is empty.</li>{% endfor %}</ul>
+    {% if skipped %}
+    <h2>Skipped <span class="pill">{{ skipped|length }}</span></h2>
+    <ul class="ticket-list">{% for item in skipped %}<li><span>#{{ item.number|stringformat:"03d" }}</span>
+      {% if not current %}
+      <form method="post" action="{% url 'queue_action' queue.public_id %}">{% csrf_token %}<input type="hidden" name="number" value="{{ item.number }}"><button class="secondary" type="submit" name="action" value="recall">Recall #{{ item.number|stringformat:"03d" }}</button></form>
+      {% endif %}
+    </li>{% endfor %}</ul>{% endif %}
+  </section>
+</div>

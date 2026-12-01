@@ -1,0 +1,29 @@
+{% extends 'navbat/base.html' %}
+{% block title %}{{ t.ticket }} {{ state.number }} · NAVBAT{% endblock %}
+{% block navigation %}{% include 'navbat/languages.html' %}{% endblock %}
+{% block content %}
+<section class="narrow panel guest ticket stack" data-ticket="{% url 'ticket_api' ticket_id %}">
+  <div><p class="eyebrow">{{ queue.service.organization.name }} / {{ queue.name }}</p><h1>{{ t.ticket }}</h1></div>
+  <strong class="ticket-number">#{{ state.number|stringformat:"03d" }}</strong>
+  <div id="ticket-status" class="pill" aria-live="polite" data-state="{{ state.status }}">
+    {% if state.status == 'waiting' %}{{ t.waiting }}{% elif state.status == 'called' %}{{ t.called }}{% elif state.status == 'skipped' %}{{ t.skipped }}{% elif state.status == 'completed' %}{{ t.completed }}{% else %}{{ t.cancelled }}{% endif %}
+  </div>
+  <dl id="ticket-metrics" class="metrics" {% if state.ahead == None %}hidden{% endif %}>
+    <div><dt>{{ t.position }}</dt><dd id="position">{{ state.position|default_if_none:"" }}</dd></div>
+    <div><dt>{{ t.ahead }}</dt><dd id="ahead">{{ state.ahead|default_if_none:"" }}</dd></div>
+    <div><dt>{{ t.wait }}</dt><dd id="eta">{% if state.eta != None %}{{ state.eta }} {{ t.minutes }}{% endif %}</dd></div>
+  </dl>
+  <p id="paused" class="notice" {% if not state.paused or state.status != 'waiting' %}hidden{% endif %}>{{ t.paused }}</p>
+  {% if queue.details %}<p>{{ queue.details }}</p>{% endif %}
+  <div class="ticket-actions stack">
+    <button id="enable-alerts" class="secondary" type="button" hidden>{{ t.alerts }}</button>
+    <div id="alert-note" class="notice" aria-live="polite" hidden>{{ t.approaching }}</div>
+    <form id="ticket-cancel" method="post" action="{% url 'cancel_ticket' ticket_id %}?lang={{ lang }}" {% if state.status == 'cancelled' or state.status == 'completed' %}hidden{% endif %}>
+      {% csrf_token %}<button type="submit" class="text-button">{{ t.cancel }}</button>
+    </form>
+    <a id="ticket-return" href="{% url 'join' queue.public_id %}?lang={{ lang }}" {% if state.status != 'cancelled' and state.status != 'completed' %}hidden{% endif %}>{{ t.back }}</a>
+  </div>
+  <p class="notice" data-connection hidden>{{ t.reconnect }}</p>
+  {{ t|json_script:"translations" }}
+</section>
+{% endblock %}

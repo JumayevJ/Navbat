@@ -1,0 +1,8 @@
+{% extends 'navbat/base.html' %}
+{% block content %}
+<section class="narrow panel stack">
+  <a href="{% if queue %}{% url 'manage' queue.public_id %}{% else %}{% url 'dashboard' %}{% endif %}">← Back</a>
+  <h1>{% if queue %}Edit queue{% else %}New queue{% endif %}</h1>
+  <form method="post" class="stack">{% csrf_token %}{{ form.as_p }}<button type="submit">Save queue</button></form>
+</section>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'navbat/base.html' %}
+{% block title %}Share QR · NAVBAT{% endblock %}
+{% block content %}
+<section class="narrow panel stack">
+  <a href="{% url 'manage' queue.public_id %}">← Queue desk</a>
+  <h1>Share {{ queue.name }}</h1><p>Visitors can scan this QR code with their phone camera.</p>
+  <img class="qr" src="{% url 'qr_png' queue.public_id %}" width="280" height="280" alt="QR code to join {{ queue.name }}">
+  <a class="share-link" href="{{ join_url }}">{{ join_url }}</a>
+  <div class="actions"><a class="button" href="{% url 'qr_png' queue.public_id %}?download">Download QR</a><a class="button secondary" href="{{ display_url }}">Open public display</a></div>
+</section>
+{% endblock %}

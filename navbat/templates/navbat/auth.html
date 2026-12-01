@@ -1,0 +1,11 @@
+{% extends 'navbat/base.html' %}
+{% block title %}{% if registering %}Create an organization{% else %}Staff sign in{% endif %} · NAVBAT{% endblock %}
+{% block content %}
+<section class="narrow panel stack">
+  {% if registering %}<h1>Create an organization</h1>{% else %}<h1>Staff sign in</h1>{% endif %}
+  <form method="post" class="stack">{% csrf_token %}{{ form.as_p }}
+    <button type="submit">{% if registering %}Create organization{% else %}Sign in{% endif %}</button>
+  </form>
+  {% if registering %}<a href="{% url 'login' %}">Already registered? Sign in</a>{% else %}<a href="{% url 'register' %}">Create an organization</a>{% endif %}
+</section>
+{% endblock %}

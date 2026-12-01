@@ -1,0 +1,10 @@
+{% extends 'navbat/base.html' %}
+{% block title %}{{ queue.name }} · Queue desk{% endblock %}
+{% block content %}
+<section class="page-header">
+  <div><a href="{% url 'dashboard' %}">← All queues</a><h1>{{ queue.name }}</h1></div>
+  <div class="actions"><a class="button secondary" href="{% url 'edit_queue' queue.public_id %}">Edit queue</a><a class="button" href="{% url 'qr' queue.public_id %}">Share QR</a></div>
+</section>
+<p class="notice" data-connection hidden>Live connection interrupted. Reconnecting…</p>
+<div data-desk="{% url 'desk_live' queue.public_id %}">{% include 'navbat/desk_live.html' %}</div>
+{% endblock %}

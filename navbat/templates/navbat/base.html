@@ -1,0 +1,40 @@
+{% load static %}<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{% block title %}NAVBAT · Your time. Your life.{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'navbat/site.css' %}">
+  <script defer src="{% static 'navbat/site.js' %}"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell bar">
+    <a class="brand" href="{% url 'home' %}"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>NAVBAT<span class="brand-dot">.</span></a>
+    <nav aria-label="Main navigation">
+      {% block navigation %}
+      {% if user.is_authenticated %}
+      <a href="{% url 'dashboard' %}">Dashboard</a>
+      {% if user.is_superuser %}<a href="{% url 'admin:index' %}">Platform</a>{% endif %}
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="nav-button" type="submit">Sign out</button></form>
+      {% else %}
+      <a href="{% url 'info' 'pricing' %}">Pricing</a>
+      <a href="{% url 'login' %}">Sign in</a>
+      {% endif %}
+      {% endblock %}
+      <button id="theme" class="theme" type="button" aria-label="Toggle dark mode" aria-pressed="false" hidden>◐</button>
+    </nav>
+  </div>
+</header>
+<main id="main" class="shell">
+  {% for message in messages %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="site-footer"><div class="shell bar">
+  <span>NAVBAT · Your time. Your life.</span>
+  <nav aria-label="Footer"><a href="{% url 'info' 'about' %}">About</a><a href="{% url 'info' 'contact' %}">Contact</a><a href="{% url 'info' 'privacy' %}">Privacy</a></nav>
+</div></footer>
+</body>
+</html>

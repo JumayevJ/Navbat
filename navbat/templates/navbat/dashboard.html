@@ -1,0 +1,19 @@
+{% extends 'navbat/base.html' %}
+{% block title %}Dashboard · NAVBAT{% endblock %}
+{% block content %}
+<section class="page-header">
+  <div><p class="eyebrow">{{ organization.name }}</p><h1>Queues</h1></div>
+  <div class="actions"><a class="button secondary" href="{% url 'analytics' %}">Analytics</a><a class="button" href="{% url 'new_queue' %}">New queue <span aria-hidden="true">+</span></a></div>
+</section>
+<div class="queue-grid">
+  {% for queue in queues %}
+  <article class="panel stack">
+    <p class="eyebrow">{{ queue.service.name }}</p><h2>{{ queue.name }}</h2>
+    {% if queue.details %}<p>{{ queue.details }}</p>{% endif %}
+    <div class="actions"><a class="button secondary" href="{% url 'manage' queue.public_id %}">Open desk</a><a href="{% url 'qr' queue.public_id %}">QR code</a></div>
+  </article>
+  {% empty %}
+  <div class="panel"><p>Create your first queue to get a shareable link and QR code.</p></div>
+  {% endfor %}
+</div>
+{% endblock %}
