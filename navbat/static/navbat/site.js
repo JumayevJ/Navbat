@@ -49,10 +49,26 @@ if (ticket) {
   const alerts = document.getElementById("enable-alerts");
   const alertNote = document.getElementById("alert-note");
   const canNotify = window.isSecureContext && "Notification" in window;
+  let notificationWorker;
+  async function notify(body) {
+    const options = { body, tag: "navbat-ticket-" + location.pathname, data: { url: location.href } };
+    try {
+      if ("serviceWorker" in navigator) {
+        notificationWorker ||= navigator.serviceWorker.register("/notifications-worker.js")
+          .then(() => navigator.serviceWorker.ready);
+        const worker = await notificationWorker;
+        await worker.showNotification("NAVBAT", options);
+        return;
+      }
+    } catch {
+      notificationWorker = undefined;
+    }
+    try { new Notification("NAVBAT", options); } catch {}
+  }
   let previousCall;
   let wasApproaching = false;
   let hasSnapshot = false;
-  if (canNotify && Notification.permission === "default") {
+  if (canNotify && Notification.permission === "default" && !["completed", "cancelled"].includes(status.dataset.state)) {
     alerts.hidden = false;
     alerts.addEventListener("click", async () => {
       try { await Notification.requestPermission(); }
@@ -67,8 +83,7 @@ if (ticket) {
       (status.dataset.state !== "called" || (hasSnapshot && state.called_at !== previousCall));
     if (newlyCalled || (approaching && !wasApproaching)) {
       if (canNotify && Notification.permission === "granted") {
-        const body = newlyCalled ? copy.called : copy.approaching;
-        try { new Notification("NAVBAT", { body, tag: "navbat-ticket" }); } catch {}
+        void notify(newlyCalled ? copy.called : copy.approaching);
       }
     }
     wasApproaching = approaching;

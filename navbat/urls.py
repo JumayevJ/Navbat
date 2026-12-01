@@ -6,6 +6,7 @@ from . import views
 
 urlpatterns = [
     path("", views.home, name="home"),
+    path("notifications-worker.js", views.notifications_worker),
     path("register/", views.register, name="register"),
     path("login/", views.sign_in, name="login"),
     path("logout/", LogoutView.as_view(next_page="home"), name="logout"),

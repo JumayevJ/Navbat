@@ -1,6 +1,26 @@
 from django.contrib import admin
 
-from .models import Activity, Employee, Organization
+from .models import Activity, Employee, Organization, Queue, Ticket
+
+
+class PlatformAdminSite(admin.AdminSite):
+    site_header = "NAVBAT platform administration"
+    index_title = "Platform operations"
+    index_template = "navbat/platform.html"
+
+    def index(self, request, extra_context=None):
+        data = dict(extra_context or {})
+        if request.user.is_superuser:
+            data["overview"] = {
+                "Active organizations": Organization.objects.filter(active=True).count(),
+                "Queues at active organizations": Queue.objects.filter(service__organization__active=True).count(),
+                "Waiting visitors": Ticket.objects.filter(
+                    queue__service__organization__active=True, status=Ticket.Status.WAITING,
+                ).count(),
+                "Completed tickets": Ticket.objects.filter(status=Ticket.Status.COMPLETED).count(),
+            }
+        return super().index(request, extra_context=data)
+
 
 
 @admin.register(Organization)
@@ -53,7 +73,3 @@ class ActivityAdmin(admin.ModelAdmin):
 
     def has_delete_permission(self, request, obj=None):
         return False
-
-
-admin.site.site_header = "NAVBAT platform administration"
-admin.site.index_title = "Platform operations"

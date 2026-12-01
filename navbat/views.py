@@ -14,7 +14,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import AuthenticationForm
 from django.db import transaction
 from django.db.models import Avg, DurationField, ExpressionWrapper, F
-from django.http import Http404, HttpResponse, JsonResponse
+from django.http import FileResponse, Http404, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
@@ -72,6 +72,12 @@ def limited(action, allowance, minutes):
             return view(request, *args, **kwargs)
         return wrapper
     return decorate
+
+
+@require_GET
+def notifications_worker(request):
+    worker = settings.BASE_DIR / "navbat" / "static" / "navbat" / "notifications-worker.js"
+    return FileResponse(worker.open("rb"), content_type="text/javascript")
 
 
 @require_GET

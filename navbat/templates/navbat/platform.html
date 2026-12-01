@@ -1,0 +1,12 @@
+{% extends 'admin/index.html' %}
+{% block content %}
+{% if overview %}
+<section class="module">
+  <h2>Platform overview</h2>
+  <ul>
+  {% for label, value in overview.items %}<li>{{ label }} <strong>{{ value }}</strong></li>{% endfor %}
+  </ul>
+</section>
+{% endif %}
+{{ block.super }}
+{% endblock %}

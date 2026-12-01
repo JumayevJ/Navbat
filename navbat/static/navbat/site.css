@@ -39,7 +39,7 @@ body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; col
 main { flex: 1; padding-block: clamp(1.8rem, 5vw, 4.8rem); }
 .shell { width: min(1120px, calc(100% - 2.5rem)); margin-inline: auto; }
 .site-header, .site-footer { border-block-end: 1px solid var(--line); }
-.site-footer { border-block: 1px solid var(--line) 0; font-size: .875rem; color: var(--muted); }
+.site-footer { border-block-start: 1px solid var(--line); font-size: .875rem; color: var(--muted); }
 .bar, nav, .actions { display: flex; align-items: center; gap: .75rem 1rem; flex-wrap: wrap; }
 .bar { justify-content: space-between; }
 .site-header .bar { padding-block: .8rem; min-height: 68px; }

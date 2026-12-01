@@ -142,3 +142,13 @@ class QueueFlowTests(TestCase):
         visitor, url = self.guest()
         self.assertEqual(self.state(visitor, url)["number"], 2)
         self.assertEqual(self.state(visitor, url)["eta"], 8)
+
+
+    def test_platform_operations_are_staff_only(self):
+        url = reverse("admin:index")
+        self.assertEqual(self.staff.get(url).status_code, 302)
+        admin = Client()
+        account = get_user_model().objects.create_superuser(username="platform-admin", password=PASSWORD)
+        admin.force_login(account)
+        self.assertContains(admin.get(url), "Platform overview")
+        self.assertContains(admin.get(url), "Active organizations")
