@@ -16,3 +16,8 @@
 - A desktop staff session, two separate mobile browser sessions and the public display completed a live rehearsal. Independently decoded the downloaded QR and checked that 12 simultaneous requests received consecutive distinct tickets. Browser notification registration worked on localhost; physical phones and system notification delivery remain venue checks.
 - Docker and Compose files are included. The execution host has no Docker runtime, so the image build and Compose startup remain unverified.
 - GitHub publication requires a write-authorized Git credential. The repository was empty, the connector could not initialize it, and the local Git push had no credential. The local implementation is committed on `codex/navbat`.
+
+## Staff analytics export
+
+- Added a CSV download for completed-ticket counts and average wait and service times across the existing reporting periods. The export uses the same organization scope as the dashboard.
+- Eight Django tests passed, including verification that anonymous visitors cannot download the report and staff cannot export another organization's totals. Django reported no configuration issues or migration drift.
