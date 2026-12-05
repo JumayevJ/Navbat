@@ -1,7 +1,10 @@
 {% extends 'navbat/base.html' %}
 {% block title %}Analytics · NAVBAT{% endblock %}
 {% block content %}
-<section class="page-header"><div><a href="{% url 'dashboard' %}">← All queues</a><h1>Analytics</h1><p>Based on completed tickets in Samarkand local time.</p></div></section>
+<section class="page-header">
+  <div><a href="{% url 'dashboard' %}">← All queues</a><h1>Analytics</h1><p>Based on completed tickets in Samarkand local time.</p></div>
+  <a class="button secondary" href="?format=csv">Download CSV</a>
+</section>
 <div class="queue-grid">
   {% for period in periods %}<section class="panel stack"><h2>{{ period.label }}</h2><dl class="analytics">
     <div><dt>Completed tickets</dt><dd>{{ period.count }}</dd></div>
