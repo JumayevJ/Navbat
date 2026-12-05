@@ -1,8 +1,12 @@
+import csv
+from datetime import timedelta
 from io import BytesIO
+from uuid import uuid4
 
 from django.contrib.auth import get_user_model
 from django.test import Client, TestCase, override_settings
 from django.urls import reverse
+from django.utils import timezone
 from PIL import Image
 
 from .models import Employee, Organization, Queue, Service, Ticket
@@ -143,6 +147,39 @@ class QueueFlowTests(TestCase):
         self.assertEqual(self.state(visitor, url)["number"], 2)
         self.assertEqual(self.state(visitor, url)["eta"], 8)
 
+
+    def test_analytics_csv_exports_only_the_staff_organizations_totals(self):
+        now = timezone.now()
+        service = Service.objects.create(
+            organization=Organization.objects.create(name="Other Centre"), name="Admissions"
+        )
+        other_queue = Queue.objects.create(service=service, name="Admissions desk")
+        for queue in (self.queue, other_queue):
+            ticket = Ticket.objects.create(
+                queue=queue,
+                visitor=uuid4(),
+                number=1,
+                status=Ticket.Status.COMPLETED,
+                first_called_at=now - timedelta(minutes=4),
+                called_at=now - timedelta(minutes=4),
+                closed_at=now,
+            )
+            Ticket.objects.filter(pk=ticket.pk).update(joined_at=now - timedelta(minutes=10))
+
+        url = reverse("analytics")
+        self.assertContains(self.staff.get(url), "Download CSV")
+        self.assertEqual(Client().get(f"{url}?format=csv").status_code, 302)
+        response = self.staff.get(url, {"format": "csv"})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response["Content-Type"], "text/csv; charset=utf-8")
+        self.assertEqual(response["Content-Disposition"], 'attachment; filename="navbat-analytics.csv"')
+        rows = list(csv.reader(response.content.decode("utf-8").splitlines()))
+        self.assertEqual(rows, [
+            ["Period", "Completed tickets", "Average wait (min)", "Average service (min)"],
+            ["Today", "1", "6.0", "4.0"],
+            ["This week", "1", "6.0", "4.0"],
+            ["This month", "1", "6.0", "4.0"],
+        ])
 
     def test_platform_operations_are_staff_only(self):
         url = reverse("admin:index")
