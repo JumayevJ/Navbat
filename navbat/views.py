@@ -1,3 +1,4 @@
+import csv
 import hashlib
 import io
 import ipaddress
@@ -377,4 +378,14 @@ def analytics(request):
             name: round(value.total_seconds() / 60, 1) if value is not None else None
             for name, value in metrics.items()
         }})
+    if request.GET.get("format") == "csv":
+        response = HttpResponse(content_type="text/csv; charset=utf-8")
+        response["Content-Disposition"] = 'attachment; filename="navbat-analytics.csv"'
+        writer = csv.writer(response)
+        writer.writerow(["Period", "Completed tickets", "Average wait (min)", "Average service (min)"])
+        writer.writerows(
+            (period["label"], period["count"], period["wait"], period["service"])
+            for period in periods
+        )
+        return response
     return render(request, "navbat/analytics.html", {"periods": periods})

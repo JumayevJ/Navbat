@@ -63,6 +63,7 @@ Browser identity is a duplicate guard for ordinary use. Visitors can obtain a se
 | GET `/api/tickets/{ticket_uuid}/` | Return `number`, `status`, `position`, `ahead`, `eta` in minutes, `paused`, and `called_at`. Wait metrics are null outside waiting status. |
 | GET `/api/queues/{queue_uuid}/` | Return public `waiting`, `serving`, and `paused` fields. |
 | GET `/dashboard/{queue_uuid}/qr.png` | Generate the QR PNG for authorized staff. Add `?download` for an attachment. |
+| GET `/dashboard/analytics/?format=csv` | Download organization-scoped completion counts and average wait and service times for today, this week, and this month. Staff can also use **Download CSV** on the Analytics page. |
 | POST `/dashboard/{queue_uuid}/action/` | Authorized staff submit `action` and, for a ticket-specific action, `number`. Valid actions are `next`, `pause`, `resume`, `skip`, `recall`, and `complete`. |
 
 Private responses use no-cache headers. Requests outside the authorized organization or visitor session get 404. Excessive sign-in, registration or join attempts get 429.
