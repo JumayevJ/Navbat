@@ -1,15 +1,23 @@
 # NAVBAT
 
-**Your time. Your life.** NAVBAT lets visitors scan a queue QR code and watch their place from a browser. Staff operate the queue from the organization dashboard.
+[![Navbat CI](https://github.com/JumayevJ/Navbat/actions/workflows/ci.yml/badge.svg?branch=codex%2Fnavbat)](https://github.com/JumayevJ/Navbat/actions/workflows/ci.yml)
 
-## Start on Kali Linux
+Navbat is a Django and SQLite queue management app for service desks. Visitors scan a QR code to join, follow their position in a browser, and see when it is their turn. Staff operate queues and export their organization’s analytics as CSV.
 
-Use Python 3.11 or newer and Git.
+## Demo
+
+https://github.com/user-attachments/assets/d8c837cc-19ba-4118-b87a-9b3cb3235148
+
+This 54-second walkthrough uses sample data and follows one ticket from QR entry to the staff CSV export.
+
+## Run locally
+
+Use Git and Python 3.13 to match the project’s CI and Docker environment.
 
 ```bash
-git clone --branch codex/navbat --single-branch https://github.com/Jumayev08/Navbat.git
+git clone https://github.com/JumayevJ/Navbat.git
 cd Navbat
-python3 -m venv .venv
+python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python manage.py migrate
@@ -17,7 +25,9 @@ python manage.py seed_demo
 python manage.py runserver 127.0.0.1:8000
 ```
 
-If virtual environment creation fails, install the `python3-venv` package with APT. Open [NAVBAT](http://localhost:8000/) or its [sign-in page](http://localhost:8000/login/). The seed command prints a random password on first creation. Use `python manage.py changepassword navbat-demo` to reset it. Seed a dedicated demo database and avoid bringing demo accounts into public environments.
+In Windows PowerShell, activate the virtual environment with `.\.venv\Scripts\Activate.ps1` in place of the `source` command.
+
+Open [localhost:8000](http://localhost:8000). The seed command prints temporary staff credentials when it creates the demo account. Use a dedicated local database for the demo.
 
 ## Live Ideathon demo
 
