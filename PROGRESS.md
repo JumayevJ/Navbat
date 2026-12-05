@@ -21,3 +21,8 @@
 
 - Added a CSV download for completed-ticket counts and average wait and service times across the existing reporting periods. The export uses the same organization scope as the dashboard.
 - Eight Django tests passed, including verification that anonymous visitors cannot download the report and staff cannot export another organization's totals. Django reported no configuration issues or migration drift.
+
+## Portfolio demo and CI
+
+- Recorded a 54-second walkthrough using a dedicated local database and sample data. Rehearsed QR entry, the staff call, the visitor's turn alert, service completion, and the CSV download.
+- Added GitHub Actions checks for pull requests and pushes to the default branch. All eight Django tests, the configuration check, and the migration drift check passed locally.
